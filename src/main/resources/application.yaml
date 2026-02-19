@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: suxali
+
+  profiles:
+    active: ${ACTIVE_PROFILE}
+
+  output:
+    ansi:
+      enabled: always
+
+  messages:
+    encoding: UTF-8
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      schema: ${DB_SCHEMA}
+
+  flyway:
+    enabled: false
+    baseline-on-migrate: true
+    url: ${DB_URL}
+    user: ${DB_USER}
+    password: ${DB_PASSWORD}
+    default-schema: ${DB_SCHEMA}
+    locations: classpath:db/migration
+
+  mvc:
+    pathmatch:
+       matching-strategy: ANT_PATH_MATCHER
+
+springdoc:
+  packagesToScan: heritage.africa.suxali
+  pathsToMatch: /api/**
+  swagger-ui:
+    path: /swagger-ui
